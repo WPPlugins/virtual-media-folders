@@ -3,7 +3,7 @@ Contributors: PerS
 Tags: media, folders, organization, media library, virtual folders
 Requires at least: 6.8
 Tested up to: 6.9
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -66,6 +66,9 @@ When inserting media from a block (Image, Gallery, etc.):
 * [Accessibility](https://github.com/soderlind/virtual-media-folders/blob/main/docs/a11y.md) – Keyboard navigation and screen reader support
 * [Development](https://github.com/soderlind/virtual-media-folders/blob/main/docs/development.md) – Setup, API reference, hooks, and contributing
 
+= Add-ons =
+* [Virtual Media Folders AI Organizer](https://github.com/soderlind/vmfa-ai-organizer) – Uses vision-capable AI models to analyze actual image content and automatically organize your media library into virtual folders.
+
 == Installation ==
 
 = From WordPress Plugin Directory =
@@ -103,6 +106,11 @@ Only the folder organization is removed. Your media files are not deleted.
 Virtual Media Folders works entirely within the WordPress admin. It doesn't affect your front-end theme.
 
 == Changelog ==
+
+= 1.3.6 =
+* Fixed: Folder sidebar now properly extends to viewport bottom and scrolls when content exceeds screen height
+* Fixed: Sidebar uses fixed positioning to avoid clipping by parent containers
+* Improved: Sidebar top alignment with first image thumbnail
 
 = 1.3.5 =
 * Fixed: React hook order error when entering bulk select mode
