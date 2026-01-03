@@ -1,9 +1,9 @@
 === Virtual Media Folders ===
 Contributors: PerS
-Tags: media, folders, organization, media library, virtual folders
+Tags: media, ai, organization, media library, virtual folders
 Requires at least: 6.8
 Tested up to: 6.9
-Stable tag: 1.3.9
+Stable tag: 1.4.0
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -23,6 +23,7 @@ Virtual Media Folders brings virtual folder organization to your WordPress Media
 * **Bulk Actions** – Move multiple media items at once
 * **Keyboard Accessible** – Full keyboard navigation support
 * **Internationalized** – Ready for translation (Norwegian Bokmål included)
+* **AI Organizer** – Uses vision-capable AI models to analyze actual image content and automatically organize your media library into virtual folders. This is [add-on functionality](https://github.com/soderlind/vmfa-ai-organizer) requiring an API key from a supported AI service provider.
 
 https://www.youtube.com/watch?v=bA4lf7ynz24
 
@@ -106,6 +107,9 @@ Only the folder organization is removed. Your media files are not deleted.
 Virtual Media Folders works entirely within the WordPress admin. It doesn't affect your front-end theme.
 
 == Changelog ==
+
+= 1.4.0 =
+* Added: Sticky sidebar header - folder management buttons now stay visible when scrolling the folder list
 
 = 1.3.9 =
 * Fixed: Grid/List view icons now correctly show all media instead of forcing folder mode
