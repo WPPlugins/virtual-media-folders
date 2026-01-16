@@ -3,7 +3,7 @@ Contributors: PerS
 Tags: media, ai, organization, media library, virtual folders
 Requires at least: 6.8
 Tested up to: 6.9
-Stable tag: 1.5.3
+Stable tag: 1.6.0
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -70,6 +70,7 @@ When inserting media from a block (Image, Gallery, etc.):
 
 * [Accessibility](https://github.com/soderlind/virtual-media-folders/blob/main/docs/a11y.md) – Keyboard navigation and screen reader support
 * [Development](https://github.com/soderlind/virtual-media-folders/blob/main/docs/development.md) – Setup, API reference, hooks, and contributing
+* [Add-on Development](https://github.com/soderlind/virtual-media-folders/blob/main/docs/addon-development.md) – Guide to building add-on plugins
 
 = Add-ons =
 * [Virtual Media Folders AI Organizer](https://github.com/soderlind/vmfa-ai-organizer) – Uses vision-capable AI models to analyze actual image content and automatically organize your media library into virtual folders.
@@ -112,6 +113,16 @@ Only the folder organization is removed. Your media files are not deleted.
 Virtual Media Folders works entirely within the WordPress admin. It doesn't affect your front-end theme.
 
 == Changelog ==
+
+= 1.6.0 =
+* Added: Add-on Tab System - Settings page now supports tabs for add-on plugins
+* Added: Add-ons can register their settings as tabs within "Folder Settings"
+* Added: New `vmfo_settings_tabs` filter for add-on registration
+* Added: New `vmfo_settings_enqueue_scripts` action for conditional script loading
+* Added: `SUPPORTS_ADDON_TABS` constant for add-on compatibility detection
+* Added: [`docs/addon-integration.md`](https://github.com/soderlind/virtual-media-folders/blob/main/docs/addon-integration.md) with comprehensive add-on development guide
+* Changed: Settings page refactored to use tab-based navigation
+* Changed: `PAGE_SLUG` constant is now public for add-on access
 
 = 1.5.3 =
 * Fixed: Updated Norwegian translations for Rules Engine integration strings
