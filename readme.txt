@@ -1,14 +1,14 @@
 === Virtual Media Folders ===
 Contributors: PerS
-Tags: media, ai, organization, media library, virtual folders
+Tags: media, ai, organization, media library, folders
 Requires at least: 6.8
 Tested up to: 6.9
-Stable tag: 1.6.6
+Stable tag: 1.6.8
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Virtual folder organization and smart management for the WordPress Media Library.
+Virtual folder organization and intelligent management for the WordPress Media Library, without altering file locations on disk.
 
 == Description ==
 
@@ -27,6 +27,8 @@ Virtual Media Folders brings virtual folder organization to your WordPress Media
 = Free add-ons =
 
 * [**AI Organizer**](https://github.com/soderlind/vmfa-ai-organizer) – Uses vision-capable AI models to analyze actual image content and automatically organize your media library into virtual folders. This is add-on functionality requiring an API key from a supported AI service provider, or a local LLM.
+* [**Editorial Workflow**](https://github.com/soderlind/vmfa-editorial-workflow) – Role-based folder access, move restrictions, and Inbox workflow.
+* [**Media Cleanup**](https://github.com/soderlind/vmfa-media-cleanup) – Tools to identify and clean up unused or duplicate media files.
 * [**Rules Engine**](https://github.com/soderlind/vmfa-rules-engine) – Rule-based automatic folder assignment for media uploads, based on metadata, file type, or other criteria. 
 
 https://www.youtube.com/watch?v=bA4lf7ynz24
@@ -72,9 +74,11 @@ When inserting media from a block (Image, Gallery, etc.):
 * [Development](https://github.com/soderlind/virtual-media-folders/blob/main/docs/development.md) – Setup, API reference, hooks, and contributing
 * [Add-on Development](https://github.com/soderlind/virtual-media-folders/blob/main/docs/addon-development.md) – Guide to building add-on plugins
 
-= Add-ons =
-* [Virtual Media Folders AI Organizer](https://github.com/soderlind/vmfa-ai-organizer) – Uses vision-capable AI models to analyze actual image content and automatically organize your media library into virtual folders.
-* [Virtual Media Folders Rules Engine](https://github.com/soderlind/vmfa-rules-engine) – Rule-based automatic folder assignment for media uploads, based on metadata, file type, or other criteria.
+= Free add-ons =
+* [Virtual Media Folders - AI Organizer](https://github.com/soderlind/vmfa-ai-organizer) – Uses vision-capable AI models to analyze actual image content and automatically organize your media library into virtual folders.
+* [Virtual Media Folders - Editorial Workflow](https://github.com/soderlind/vmfa-editorial-workflow) – Role-based folder access, move restrictions, and Inbox workflow.
+* [Virtual Media Folders - Media Cleanup](https://github.com/soderlind/vmfa-media-cleanup) – Tools to identify and clean up unused or duplicate media files.
+* [Virtual Media Folders - Rules Engine](https://github.com/soderlind/vmfa-rules-engine) – Rule-based automatic folder assignment for media uploads, based on metadata, file type, or other criteria.
 
 == Installation ==
 
@@ -118,6 +122,13 @@ Only the folder organization is removed. Your media files are not deleted.
 Virtual Media Folders works entirely within the WordPress admin. It doesn't affect your front-end theme.
 
 == Changelog ==
+
+= 1.6.8 =
+* Fixed: Removed Media Folders metabox from attachment edit screen (folders are managed via the media library sidebar)
+
+= 1.6.7 =
+* Changed: Updated @wordpress/scripts to 31.3.0
+* Changed: Updated vitest to 4.0.18
 
 = 1.6.6 =
 * Added: New `vmfo_can_delete_folder` filter allows add-ons to prevent folder deletion
