@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'soderlind/virtual-media-folders',
-        'pretty_version' => '1.8.3',
-        'version' => '1.8.3.0',
-        'reference' => '6a250a672ece5b0dbb2075e77388b0dbd58585af',
+        'pretty_version' => '1.9.0',
+        'version' => '1.9.0.0',
+        'reference' => 'b5ec7847aec4639da93c5c3f5c3e941d93b7eb08',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'soderlind/virtual-media-folders' => array(
-            'pretty_version' => '1.8.3',
-            'version' => '1.8.3.0',
-            'reference' => '6a250a672ece5b0dbb2075e77388b0dbd58585af',
+            'pretty_version' => '1.9.0',
+            'version' => '1.9.0.0',
+            'reference' => 'b5ec7847aec4639da93c5c3f5c3e941d93b7eb08',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
