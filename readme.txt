@@ -3,7 +3,7 @@ Contributors: PerS
 Tags: media, ai, organization, media library, folders
 Requires at least: 6.8
 Tested up to: 7.0
-Stable tag: 2.0.3
+Stable tag: 2.1.0
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -28,12 +28,13 @@ Virtual Media Folders brings virtual folder organization to your WordPress Media
 
 [**Add-On Manager**](https://github.com/soderlind/vmfa) lets you easily install and manage add-ons that extend Virtual Media Folders with powerful new features:
 
+* [**AI Ability**](https://github.com/soderlind/vmfa-ai-ability) – Registers MCP tools for AI agents via the WordPress Abilities API.
 * [**AI Organizer**](https://github.com/soderlind/vmfa-ai-organizer) – Uses vision-capable AI models to analyze actual image content and automatically organize your media library into virtual folders. This is add-on functionality requiring an API key from a supported AI service provider, or a local LLM.
 * [**Editorial Workflow**](https://github.com/soderlind/vmfa-editorial-workflow) – Role-based folder access, move restrictions, and Inbox workflow.
 * [**Folder Exporter**](https://github.com/soderlind/vmfa-folder-exporter) – Export folders (or subtrees) as ZIP archives with optional CSV manifests.
 * [**Media Cleanup**](https://github.com/soderlind/vmfa-media-cleanup) – Tools to identify and clean up unused or duplicate media files.
 * [**Migrate**](https://github.com/soderlind/vmfa-migrate) – Migrate folder structures from other media folder plugins to Virtual Media Folders.
-* [**Rules Engine**](https://github.com/soderlind/vmfa-rules-engine) – Rule-based automatic folder assignment for media uploads, based on metadata, file type, or other criteria. 
+* [**Rules Engine**](https://github.com/soderlind/vmfa-rules-engine) – Rule-based automatic folder assignment for media uploads, based on metadata, file type, EXIF or IPTC data. 
 
 https://www.youtube.com/watch?v=bA4lf7ynz24
 
@@ -72,46 +73,13 @@ When inserting media from a block (Image, Gallery, etc.):
 2. Use the folder sidebar to filter
 3. Select your media as usual
 
-**AI Abilities**
-
-Virtual Media Folders exposes Abilities API tools that can be used by AI agents and MCP adapters:
-
-* **`vmfo/list-folders`** (read-only) – Lists folders with `id`, `name`, `parent_id`, `path`, and `count`.
-* **`vmfo/create-folder`** (write) – Creates a folder with `name` and optional `parent_id`.
-* **`vmfo/add-to-folder`** (write) – Adds one or more attachments to a folder using `folder_id` and `attachment_ids`.
-
-Recommended AI flow:
-
-1. Call `vmfo/list-folders` to resolve folder names/paths to a stable `id`.
-2. If needed, call `vmfo/create-folder` to create the target folder.
-3. Call `vmfo/add-to-folder` with that `folder_id` and one or more `attachment_ids`.
-
-This avoids ambiguity when duplicate folder names exist.
-
-Permission model:
-
-* `vmfo/list-folders` and `vmfo/add-to-folder` require the `upload_files` capability.
-* `vmfo/create-folder` requires the `manage_categories` capability.
-
-See the [MCP Integration guide](https://github.com/soderlind/virtual-media-folders/blob/main/docs/mcp.md) for client configuration (Claude, GitHub Copilot, Cursor) and a full usage walkthrough.
-
 = Documentation =
 
 * [Accessibility](https://github.com/soderlind/virtual-media-folders/blob/main/docs/a11y.md) – Keyboard navigation and screen reader support
 * [Development](https://github.com/soderlind/virtual-media-folders/blob/main/docs/development.md) – Setup, API reference, hooks, and contributing
-* [MCP Integration](https://github.com/soderlind/virtual-media-folders/blob/main/docs/mcp.md) – MCP client configuration, upload flow, and AI agent usage
+* [MCP Integration](https://github.com/soderlind/vmfa-ai-ability/blob/main/docs/mcp.md) – MCP client configuration, upload flow, and AI agent usage using the [AI Ability](https://github.com/soderlind/vmfa-ai-ability) add-on
 * [Add-on Development](https://github.com/soderlind/virtual-media-folders/blob/main/docs/addon-development.md) – Guide to building add-on plugins
 
-= Free add-ons =
-
-Use the [**add-on manager**](https://github.com/soderlind/vmfa) to easily install and manage add-ons that extend Virtual Media Folders with powerful new features:
-
-* [Virtual Media Folders - AI Organizer](https://github.com/soderlind/vmfa-ai-organizer) – Uses vision-capable AI models to analyze actual image content and automatically organize your media library into virtual folders.
-* [Virtual Media Folders - Editorial Workflow](https://github.com/soderlind/vmfa-editorial-workflow) – Role-based folder access, move restrictions, and Inbox workflow.
-* [Virtual Media Folders - Folder Exporter](https://github.com/soderlind/vmfa-folder-exporter) – Export folders (or subtrees) as ZIP archives with optional CSV manifests.
-* [Virtual Media Folders - Media Cleanup](https://github.com/soderlind/vmfa-media-cleanup) – Tools to identify and clean up unused or duplicate media files.
-* [Virtual Media Folders - Migrate](https://github.com/soderlind/vmfa-migrate) – Migrate folder structures from other media folder plugins to Virtual Media Folders.
-* [Virtual Media Folders - Rules Engine](https://github.com/soderlind/vmfa-rules-engine) – Rule-based automatic folder assignment for media uploads, based on metadata, file type, or other criteria.
 
 == Installation ==
 
@@ -154,7 +122,17 @@ Only the folder organization is removed. Your media files are not deleted.
 
 Virtual Media Folders works entirely within the WordPress admin. It doesn't affect your front-end theme.
 
+= Does this .. ? =
+
+If you are missing a feature and the [add-ons](https://github.com/soderlind/vmfa/) don't cover it, please [open a feature request](https://github.com/soderlind/virtual-media-folders/issues/new) :)
+
+The [Migrate](https://github.com/soderlind/vmfa-migrate) add-on was created in response to a user request for migration from Enhanced Media Library, but it also supports FileBird, Real Media Library, HappyFiles, WP Media Folder, Media Library Assistant, and CatFolders.
+
 == Changelog ==
+
+= 2.1.0 =
+* **BREAKING:** Abilities API integration extracted to separate add-on `vmfa-ai-ability`
+* Removed: MCP tools (`vmfo/list-folders`, `vmfo/create-folder`, `vmfo/add-to-folder`) - install `vmfa-ai-ability` for MCP support
 
 = 2.0.3 =
 * Added: `vmfo/create-folder` MCP ability (requires `manage_categories` capability)
