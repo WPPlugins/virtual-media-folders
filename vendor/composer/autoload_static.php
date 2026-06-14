@@ -4,12 +4,16 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit9da11f50a84c12ea0f2b8e42c40880be
+class ComposerStaticInitf40be5f4010455afa9cf0a493de6adcc
 {
     public static $prefixLengthsPsr4 = array (
         'V' =>
         array (
             'VirtualMediaFolders\\' => 20,
+        ),
+        'C' =>
+        array (
+            'Composer\\Installers\\' => 20,
         ),
     );
 
@@ -17,6 +21,10 @@ class ComposerStaticInit9da11f50a84c12ea0f2b8e42c40880be
         'VirtualMediaFolders\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
+        ),
+        'Composer\\Installers\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers',
         ),
     );
 
@@ -27,9 +35,9 @@ class ComposerStaticInit9da11f50a84c12ea0f2b8e42c40880be
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit9da11f50a84c12ea0f2b8e42c40880be::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit9da11f50a84c12ea0f2b8e42c40880be::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit9da11f50a84c12ea0f2b8e42c40880be::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitf40be5f4010455afa9cf0a493de6adcc::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitf40be5f4010455afa9cf0a493de6adcc::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitf40be5f4010455afa9cf0a493de6adcc::$classMap;
 
         }, null, ClassLoader::class);
     }
