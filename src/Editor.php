@@ -104,10 +104,14 @@ final class Editor {
 			]
 		);
 
-		$image_counts = Settings::get( 'inserter_media_folders' ) ? self::get_folder_image_counts() : [];
-		$folder_list  = [];
+		$folder_list = [];
 
 		if ( ! is_wp_error( $folders ) && is_array( $folders ) ) {
+			$counts       = Taxonomy::filter_folder_counts( wp_list_pluck( $folders, 'count', 'term_id' ) );
+			$image_counts = Settings::get( 'inserter_media_folders' )
+				? self::get_folder_image_counts( array_map( 'intval', wp_list_pluck( $folders, 'term_id' ) ) )
+				: [];
+
 			foreach ( $folders as $folder ) {
 				$order = get_term_meta( $folder->term_id, 'vmfo_order', true );
 
@@ -116,7 +120,7 @@ final class Editor {
 					'name'       => $folder->name,
 					'slug'       => $folder->slug,
 					'parent'     => $folder->parent,
-					'count'      => $folder->count,
+					'count'      => $counts[ $folder->term_id ] ?? $folder->count,
 					'imageCount' => $image_counts[ $folder->term_id ] ?? 0,
 					'order'      => ( '' === $order ) ? null : (int) $order,
 				];
@@ -139,9 +143,11 @@ final class Editor {
 	 * Used by the block inserter Media tab to register only folders whose
 	 * subtree contains at least one image (see inserter-media-categories.js).
 	 *
+	 * @param int[] $folder_ids All folder term IDs. Each starts at 0, so the
+	 *                          `vmfo_folder_counts` filter gets the full set.
 	 * @return array<int, int> Image count keyed by term id.
 	 */
-	private static function get_folder_image_counts(): array {
+	private static function get_folder_image_counts( array $folder_ids = [] ): array {
 		global $wpdb;
 
 		$rows = $wpdb->get_results(
@@ -161,7 +167,7 @@ final class Editor {
 			ARRAY_A
 		);
 
-		$counts = [];
+		$counts = array_fill_keys( $folder_ids, 0 );
 
 		if ( is_array( $rows ) ) {
 			foreach ( $rows as $row ) {
@@ -169,7 +175,7 @@ final class Editor {
 			}
 		}
 
-		return $counts;
+		return Taxonomy::filter_folder_counts( $counts, 'image' );
 	}
 
 	/**
@@ -216,7 +222,7 @@ final class Editor {
 		if ( $folder_value !== null && is_numeric( $folder_value ) ) {
 			$folder_id = absint( $folder_value );
 			if ( $folder_id > 0 ) {
-				$query_args[ 'suppress_filters' ] = true;
+				$query_args[ 'suppress_filters' ] = self::should_suppress_filters( $query_args, 'folder' );
 
 				if ( ! isset( $query_args[ 'tax_query' ] ) || ! is_array( $query_args[ 'tax_query' ] ) ) {
 					$query_args[ 'tax_query' ] = [];
@@ -255,7 +261,7 @@ final class Editor {
 			);
 
 			if ( ! is_wp_error( $all_folders ) && ! empty( $all_folders ) ) {
-				$query_args[ 'suppress_filters' ] = true;
+				$query_args[ 'suppress_filters' ] = self::should_suppress_filters( $query_args, 'uncategorized' );
 
 				if ( ! isset( $query_args[ 'tax_query' ] ) || ! is_array( $query_args[ 'tax_query' ] ) ) {
 					$query_args[ 'tax_query' ] = [];
@@ -272,5 +278,32 @@ final class Editor {
 		// phpcs:enable
 
 		return $query_args;
+	}
+
+	/**
+	 * Whether folder-filtered attachment queries should suppress query filters.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param array<string, mixed> $query_args Attachment query arguments.
+	 * @param string               $view       'folder' or 'uncategorized'.
+	 * @return bool
+	 */
+	private static function should_suppress_filters( array $query_args, string $view ): bool {
+		/**
+		 * Filters whether folder-filtered media modal queries run with `suppress_filters`.
+		 *
+		 * Suppressing filters keeps the folder grid from coming back empty when another
+		 * plugin's query filters interfere (see #114). It also switches off SQL clause
+		 * filters that some plugins rely on, such as WPML's language filter, so
+		 * integrations can return false to keep those filters active.
+		 *
+		 * @since 2.3.0
+		 *
+		 * @param bool                 $suppress   Whether to suppress filters. Default true.
+		 * @param array<string, mixed> $query_args Attachment query arguments.
+		 * @param string               $view       'folder' for a single folder, 'uncategorized' for media without a folder.
+		 */
+		return (bool) apply_filters( 'vmfo_folder_query_suppress_filters', true, $query_args, $view );
 	}
 }
